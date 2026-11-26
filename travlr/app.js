@@ -1,4 +1,4 @@
-require('./app_server/models/db');
+require('./app_api/models/db');
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -10,6 +10,7 @@ var hbs = require('hbs');
 var indexRouter = require('./app_server/routes/index');
 var travelRouter = require('./app_server/routes/travel');
 var usersRouter = require('./app_server/routes/users');
+var apiRouter = require('./app_api/routes/index');
 
 var app = express();
 
@@ -28,6 +29,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/travel', travelRouter);
 app.use('/users', usersRouter);
+app.use('/api', apiRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
