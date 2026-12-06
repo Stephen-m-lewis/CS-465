@@ -1,0 +1,12 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+    <h2>Trip Listing</h2>
+    <a class="btn btn-success" routerLink="/add-trip">Add Trip</a>
+</div>
+<div *ngIf="message" class="alert alert-danger" role="alert">{{ message }}</div>
+<p *ngIf="loading">Loading trips...</p>
+<p *ngIf="!loading && !message && trips.length === 0">No trips found.</p>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3">
+    <div class="col" *ngFor="let trip of trips">
+        <app-trip-card [trip]="trip" (removeTrip)="deleteTrip($event)"></app-trip-card>
+    </div>
+</div>

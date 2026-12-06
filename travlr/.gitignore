@@ -59,3 +59,8 @@ typings/
 
 # next.js build output
 .next
+
+# Angular build files
+app_admin/.angular/
+app_admin/dist/
+app_admin/out-tsc/
