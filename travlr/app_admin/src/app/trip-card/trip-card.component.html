@@ -7,7 +7,7 @@
         <p class="small text-muted">{{ trip.code }} | {{ trip.start | date:'MMM d, y':'UTC' }}</p>
         <p class="card-text" [innerHTML]="trip.description"></p>
     </div>
-    <div class="card-footer d-flex gap-2">
+    <div *ngIf="isLoggedIn()" class="card-footer d-flex gap-2">
         <a class="btn btn-primary btn-sm" [routerLink]="['/edit-trip', trip.code]">Edit Trip</a>
         <button class="btn btn-outline-danger btn-sm" type="button" (click)="deleteTrip()">Delete Trip</button>
     </div>

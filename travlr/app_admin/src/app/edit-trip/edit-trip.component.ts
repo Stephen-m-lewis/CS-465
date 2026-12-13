@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TripFormComponent } from '../trip-form/trip-form.component';
 import { TripDataService } from '../services/trip-data.service';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
     selector: 'app-edit-trip',
@@ -20,7 +21,7 @@ export class EditTripComponent implements OnInit {
     private tripCode = '';
 
     constructor(private tripData: TripDataService, private route: ActivatedRoute,
-        private router: Router) {}
+        private router: Router, private auth: AuthenticationService) {}
 
     ngOnInit(): void {
         // Load the existing record before filling the form.
@@ -37,7 +38,15 @@ export class EditTripComponent implements OnInit {
         });
     }
 
+    isLoggedIn(): boolean {
+        return this.auth.isLoggedIn();
+    }
+
     updateTrip(trip: Trip): void {
+        if (!this.isLoggedIn()) {
+            this.router.navigate(['/login']);
+            return;
+        }
         this.saving = true;
         this.message = '';
         this.tripData.updateTrip(this.tripCode, trip).subscribe({

@@ -1,3 +1,4 @@
+require('dotenv').config({ path: require('path').join(__dirname, '../../.env') });
 // Load the sample trips into MongoDB.
 const mongoose = require('mongoose');
 const Trip = require('./travlr');

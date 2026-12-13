@@ -3,10 +3,14 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Trip } from '../models/trip';
+import { User } from '../models/user';
+import { AuthResponse } from '../models/auth-response';
+
+export const API_BASE_URL = 'http://localhost:3000/api';
 
 @Injectable({ providedIn: 'root' })
 export class TripDataService {
-    private apiUrl = 'http://localhost:3000/api/trips';
+    private apiUrl = API_BASE_URL + '/trips';
 
     constructor(private http: HttpClient) {}
 
@@ -30,5 +34,13 @@ export class TripDataService {
 
     deleteTrip(code: string): Observable<void> {
         return this.http.delete<void>(this.apiUrl + '/' + encodeURIComponent(code));
+    }
+
+    login(user: User, password: string): Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(API_BASE_URL + '/login', { email: user.email, password });
+    }
+
+    register(user: User, password: string): Observable<AuthResponse> {
+        return this.http.post<AuthResponse>(API_BASE_URL + '/register', { ...user, password });
     }
 }

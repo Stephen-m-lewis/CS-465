@@ -64,3 +64,11 @@ typings/
 app_admin/.angular/
 app_admin/dist/
 app_admin/out-tsc/
+
+# Keep local credentials and macOS metadata out of Git
+.env.*
+!.env.example
+.DS_Store
+
+# Local backup files
+*.bak

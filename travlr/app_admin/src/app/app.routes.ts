@@ -3,9 +3,13 @@ import { TripListingComponent } from './trip-listing/trip-listing.component';
 import { AddTripComponent } from './add-trip/add-trip.component';
 import { EditTripComponent } from './edit-trip/edit-trip.component';
 
+import { LoginComponent } from './login/login.component';
+import { authGuard } from './utils/auth.guard';
+
 export const routes: Routes = [
     { path: '', component: TripListingComponent },
-    { path: 'add-trip', component: AddTripComponent },
-    { path: 'edit-trip/:code', component: EditTripComponent },
+    { path: 'login', component: LoginComponent },
+    { path: 'add-trip', component: AddTripComponent, canActivate: [authGuard] },
+    { path: 'edit-trip/:code', component: EditTripComponent, canActivate: [authGuard] },
     { path: '**', redirectTo: '' }
 ];

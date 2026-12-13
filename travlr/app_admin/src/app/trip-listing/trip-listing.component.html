@@ -1,6 +1,6 @@
 <div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
     <h2>Trip Listing</h2>
-    <a class="btn btn-success" routerLink="/add-trip">Add Trip</a>
+    <a *ngIf="isLoggedIn()" class="btn btn-success" routerLink="/add-trip">Add Trip</a>
 </div>
 <div *ngIf="message" class="alert alert-danger" role="alert">{{ message }}</div>
 <p *ngIf="loading">Loading trips...</p>

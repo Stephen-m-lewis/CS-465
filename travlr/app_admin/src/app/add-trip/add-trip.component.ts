@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { TripFormComponent } from '../trip-form/trip-form.component';
 import { TripDataService } from '../services/trip-data.service';
 import { Trip } from '../models/trip';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
     selector: 'app-add-trip',
@@ -16,9 +17,17 @@ export class AddTripComponent {
     message = '';
     saving = false;
 
-    constructor(private tripData: TripDataService, private router: Router) {}
+    constructor(private tripData: TripDataService, private router: Router, private auth: AuthenticationService) {}
+
+    isLoggedIn(): boolean {
+        return this.auth.isLoggedIn();
+    }
 
     addTrip(trip: Trip): void {
+        if (!this.isLoggedIn()) {
+            this.router.navigate(['/login']);
+            return;
+        }
         this.saving = true;
         this.message = '';
         this.tripData.addTrip(trip).subscribe({
